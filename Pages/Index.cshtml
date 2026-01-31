@@ -1,0 +1,29 @@
+﻿@page
+@using WebApplication1.Models
+@model IndexModel
+@{
+    ViewData["Title"] = "Products";
+    var products = ViewData["Products"] as IEnumerable<Product>;
+}
+
+<div class="">
+    <h1 class="display-4 text-center">Products</h1>
+    @if (products!.Any())
+    {
+        <div>
+            <ol>
+                @foreach (var product in products)
+                {
+                    <li>
+                        <strong>@product.Name</strong> - <em>@product.Description</em>
+                    </li>
+                }
+            </ol>
+        </div>
+    }
+    else 
+    { <div>
+        No Data
+      </div>
+    }
+</div>
